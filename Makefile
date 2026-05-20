@@ -40,12 +40,15 @@ RED = \033[0;31m
 BLUE = \033[0;34m
 NC = \033[0m # No Color
 
-.PHONY: print-vars build help install uninstall start stop restart status logs backup restore \
+.PHONY: print-vars build build-no-cache help install uninstall start stop restart status logs backup restore \
         backup-data restore-list tui shell config exec update ps clean \
         backup-info check-dir
 
-build:
+build-no-cache:
 	docker build --no-cache -t openclaw-nanco:latest .
+
+build:
+	docker build -t openclaw-nanco:latest .
 
 print-vars:
 	@echo "========================================="
@@ -87,6 +90,8 @@ help:
 	@echo "  ps          查看容器进程状态"
 	@echo "  update      更新镜像到指定版本 (需手动修改 COMPOSE_FILE 中的版本标签)"
 	@echo "  clean       清理停止的容器和无用镜像 (谨慎使用)"
+	@echo "  build-no-cache       构建基础镜像，使用no-cache模式"
+	@echo "  build       构建基础镜像，使用默认的cache模式"
 
 # 📦 安装与卸载
 
