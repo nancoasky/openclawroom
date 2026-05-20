@@ -1,4 +1,4 @@
-FROM ghcr.io/openclaw/openclaw:2026.5.6
+FROM ghcr.io/openclaw/openclaw:2026.5.12
 
 USER root
 
@@ -18,7 +18,7 @@ RUN apt-get update && \
     wget curl gnupg && \
     rm -rf /var/lib/apt/lists/*
 
-# 安装 Google Chrome（使用 gpg 方式替代 apt-key）
+# 安装 Google Chrome（注意这里有反斜杠连接多行）
 RUN wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | gpg --dearmor > /etc/apt/trusted.gpg.d/google-chrome.gpg && \
     echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google-chrome.list && \
     apt-get update && \
