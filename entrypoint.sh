@@ -5,7 +5,7 @@ CONFIG_DIR="/home/node/.openclaw"
 CREDENTIALS_DIR="$CONFIG_DIR/credentials"
 AUTH_FILE="$CONFIG_DIR/agents/main/agent/auth-profiles.json"
 LARK_SECRETS_FILE="$CREDENTIALS_DIR/lark.secrets.json"
-INIT_FLAG="$CONFIG_DIR/.initialized"
+INIT_FLAG="/home/node/.initialized"
 
 echo "========================================="
 echo "OpenClaw Container Starting..."
