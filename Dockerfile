@@ -1,4 +1,4 @@
-FROM ghcr.io/openclaw/openclaw:2026.6.1
+FROM ghcr.io/openclaw/openclaw:2026.8.1
 
 USER root
 
@@ -19,11 +19,10 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/*
 
 # 安装 Google Chrome（注意这里有反斜杠连接多行）
-RUN wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | gpg --dearmor > /etc/apt/trusted.gpg.d/google-chrome.gpg && \
-    echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google-chrome.list && \
+RUN wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb && \
     apt-get update && \
-    apt-get install -y google-chrome-stable --no-install-recommends && \
-    rm -rf /var/lib/apt/lists/*
+    apt-get install -y ./google-chrome-stable_current_amd64.deb --no-install-recommends && \
+    rm -rf /var/lib/apt/lists/* google-chrome-stable_current_amd64.deb
 
 # 设置 Chrome 路径环境变量（对 node 用户生效）
 ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/google-chrome-stable

@@ -11,6 +11,7 @@ NPM_GLOBAL_DIR = ./.npm-global
 BASHRC_FILE = ./.bashrc
 ENV_FILE = ./.env
 BACKUP_SUFFIX = .backup-$(shell date +%Y%m%d-%H%M%S)
+DOCKER_IMG_NAME = openclaw-nanco:$(shell date +%Y%m%d)
 
 # 极简跨平台 Makefile - 最稳定版本
 
@@ -45,10 +46,10 @@ NC = \033[0m # No Color
         backup-info check-dir
 
 build-no-cache:
-	docker build --no-cache -t openclaw-nanco:latest .
+	docker build --no-cache -t $(DOCKER_IMG_NAME) .
 
 build:
-	docker build -t openclaw-nanco:latest .
+	docker build -t $(DOCKER_IMG_NAME) .
 
 print-vars:
 	@echo "========================================="

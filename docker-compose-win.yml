@@ -2,7 +2,7 @@ version: "3.8"
 services:
   openclaw-gateway:
     # 使用指定的 2026.4.8 版本镜像
-    image: openclaw-nanco:latest
+    image: ${OPENCLAW_CUSTOM_IMG}
     container_name: openclaw-gateway
     restart: unless-stopped
     environment:

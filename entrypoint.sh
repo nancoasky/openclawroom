@@ -85,9 +85,14 @@ if [ "$(id -u)" = "0" ]; then
     fi
     
     echo "🔄 Switching to node user..."
-    
-    # 使用 su 的正确方式：直接传递命令字符串
-    exec su node -c "openclaw gateway run"
+    # 使用 "$@" 传递所有参数
+    if [ $# -eq 0 ]; then
+        # 没有参数，使用默认命令
+        exec su node -c "openclaw gateway run"
+    else
+        # 有参数，执行传入的命令
+        exec su node -c "$*"
+    fi    
 else
     echo "ℹ️  Already running as non-root, skipping permission fix"
     exec openclaw gateway run
