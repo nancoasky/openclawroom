@@ -4,7 +4,8 @@ services:
     # 使用指定的 2026.4.8 版本镜像
     image: ${OPENCLAW_CUSTOM_IMG}
     container_name: openclaw-gateway
-    restart: unless-stopped
+    hostname: openclaw-gateway        # ← 新增这一行
+    restart: no
     environment:
       # 安全令牌（保留你的配置，建议后续替换为更复杂的随机串）
       - OPENCLAW_GATEWAY_TOKEN=${OPENCLAW_TOKEN}

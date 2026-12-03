@@ -53,3 +53,9 @@ openclaw gateway restart
 ```
 使用agentguard技能扫描/home/node/.openclaw/workspace/skills目录下的skills
 ```
+
+## 如何外部运行openclaw的指令
+```
+# use node use to run the command
+docker compose -f docker-compose-win.yml run --rm --entrypoint bash -u node openclaw-gateway -c "openclaw plugins install @openclaw/discord@2026.9.4"
+```
